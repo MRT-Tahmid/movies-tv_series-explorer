@@ -1,0 +1,33 @@
+{
+  "name": "movies-tv_show-explorer",
+  "version": "1.0.0",
+  "description": "Movies & TV Explorer is a responsive web app for finding movies and TV shows. It was built for **CSE-2340 Software Development I (MP3-MP4)** and grew out of the earlier TV Show Explorer project. Search both catalogs, read details, browse episodes of TV shows, and save everything to one watchlist that is still there after you refresh the page.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MRT-Tahmid/movies-tv_series-explorer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MRT-Tahmid/movies-tv_series-explorer/issues"
+  },
+  "homepage": "https://github.com/MRT-Tahmid/movies-tv_series-explorer#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}
