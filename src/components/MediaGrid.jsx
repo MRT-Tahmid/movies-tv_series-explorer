@@ -8,6 +8,7 @@ function MediaGrid({
   emptyMessage = 'No results found.',
   isSaved,
   onToggleWatchlist,
+  layout = 'grid',     // 'grid', or 'row' for a sideways-scrolling row
 }) {
   // The title whose details window is open (null means closed)
   const [selected, setSelected] = useState(null)
@@ -17,7 +18,7 @@ function MediaGrid({
       {items.length === 0 ? (
         <p className="empty-message">{emptyMessage}</p>
       ) : (
-        <div className="grid">
+        <div className={layout}>
           {items.map((item) => (
             <MovieCard
               key={item.key}

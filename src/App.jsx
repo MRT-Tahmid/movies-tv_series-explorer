@@ -4,64 +4,16 @@ import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import MediaGrid from './components/MediaGrid'
 import Toast from './components/Toast'
+import Footer from './components/Footer'
 
+import HomePage from './pages/HomePage'
 import BrowsePage from './pages/BrowsePage'
+import AboutPage from './pages/AboutPage'
 
 import { getTrendingMovies, searchMovies } from './services/tmdb'
 import { getTopTvShows, searchTvShows } from './services/tvmaze'
 
 import useWatchlist from './hooks/useWatchlist'
-
-// Home page: trending movies and popular TV shows
-function HomePage({
-  movies,
-  shows,
-  loading,
-  errors,
-  isSaved,
-  toggleWatchlist,
-}) {
-  if (loading) {
-    return <main><h2>Loading movies and TV shows...</h2></main>
-  }
-
-  // Pick out the error message for each section (if any)
-  const movieError = errors.find((e) => e.startsWith('Movies:'))
-  const showError = errors.find((e) => e.startsWith('TV Shows:'))
-
-  return (
-    <main>
-      <h1>Movies & TV Series Explorer</h1>
-
-      <section>
-        <h2>Trending Movies</h2>
-        {movieError && <p>{movieError}</p>}
-        <p>Total movies: {movies.length}</p>
-
-        <MediaGrid
-          items={movies}
-          emptyMessage="No trending movies found."
-          isSaved={isSaved}
-          onToggleWatchlist={toggleWatchlist}
-        />
-      </section>
-
-      <section>
-        <h2>Popular TV Shows</h2>
-        {showError && <p>{showError}</p>}
-        <p>Total TV shows: {shows.length}</p>
-
-        {/* Only the first 10 shows appear on the Home page */}
-        <MediaGrid
-          items={shows.slice(0, 10)}
-          emptyMessage="No popular TV shows found."
-          isSaved={isSaved}
-          onToggleWatchlist={toggleWatchlist}
-        />
-      </section>
-    </main>
-  )
-}
 
 function WatchlistPage({ watchlist, isSaved, toggleWatchlist }) {
   // Which type to show: 'all', 'movie' or 'tv'
@@ -79,7 +31,7 @@ function WatchlistPage({ watchlist, isSaved, toggleWatchlist }) {
       : 'Nothing saved in this category yet.'
 
   return (
-    <main>
+    <main className="container">
       <h1>My Watchlist</h1>
       <p>Saved in this browser, so it is still here after a refresh.</p>
 
@@ -102,15 +54,6 @@ function WatchlistPage({ watchlist, isSaved, toggleWatchlist }) {
         isSaved={isSaved}
         onToggleWatchlist={toggleWatchlist}
       />
-    </main>
-  )
-}
-
-function AboutPage() {
-  return (
-    <main>
-      <h1>About</h1>
-      <p>Welcome to Movies & TV Series Explorer.</p>
     </main>
   )
 }
@@ -241,6 +184,8 @@ function App() {
           element={<main><h2>404 - Page not found</h2></main>}
         />
       </Routes>
+
+      <Footer />
 
       <Toast
         showId={saveFailures}
