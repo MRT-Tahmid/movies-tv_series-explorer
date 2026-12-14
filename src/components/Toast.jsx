@@ -22,6 +22,8 @@ function Toast({ message, showId }) {
       className={`toast ${visible ? 'visible' : ''}`}
       role="status"
       aria-live="polite"
+      // Fully hidden until the first warning (an empty box would peek in at the bottom)
+      style={{ visibility: showId === 0 ? 'hidden' : 'visible' }}
     >
       {showId > 0 && message}
     </div>

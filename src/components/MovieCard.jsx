@@ -1,5 +1,4 @@
-
-function MovieCard({ item, isSaved, onToggleWatchlist }) {
+function MovieCard({ item, isSaved, onToggleWatchlist, onViewDetails }) {
   return (
     <article className="card">
       <div className="poster">
@@ -35,12 +34,22 @@ function MovieCard({ item, isSaved, onToggleWatchlist }) {
           <p>{item.genres.slice(0, 2).join(' • ')}</p>
         )}
 
-        <button
-          className={`btn btn-fav btn-small ${isSaved ? 'is-favorite' : ''}`}
-          onClick={() => onToggleWatchlist(item)}
-        >
-          {isSaved ? '♥ Remove from Watchlist' : '＋ Add to Watchlist'}
-        </button>
+        <div className="card-actions">
+          <button
+            className={`btn btn-fav btn-small ${isSaved ? 'is-favorite' : ''}`}
+            onClick={() => onToggleWatchlist(item)}
+          >
+            {isSaved ? '♥ Remove from Watchlist' : '＋ Add to Watchlist'}
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-primary btn-small"
+            onClick={() => onViewDetails(item)}
+          >
+            View Details
+          </button>
+        </div>
       </div>
     </article>
   )
