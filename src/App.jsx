@@ -5,8 +5,10 @@ import Navbar from './components/Navbar'
 import MediaGrid from './components/MediaGrid'
 import Toast from './components/Toast'
 
-import { getTrendingMovies } from './services/tmdb'
-import { getTopTvShows } from './services/tvmaze'
+import BrowsePage from './pages/BrowsePage'
+
+import { getTrendingMovies, searchMovies } from './services/tmdb'
+import { getTopTvShows, searchTvShows } from './services/tvmaze'
 
 import useWatchlist from './hooks/useWatchlist'
 
@@ -57,46 +59,6 @@ function HomePage({
           onToggleWatchlist={toggleWatchlist}
         />
       </section>
-    </main>
-  )
-}
-
-function MoviesPage({ movies, loading, isSaved, toggleWatchlist }) {
-  if (loading) {
-    return <main><h2>Loading movies...</h2></main>
-  }
-
-  return (
-    <main>
-      <h1>Movies</h1>
-      <p>Total movies: {movies.length}</p>
-
-      <MediaGrid
-        items={movies}
-        emptyMessage="No movies found."
-        isSaved={isSaved}
-        onToggleWatchlist={toggleWatchlist}
-      />
-    </main>
-  )
-}
-
-function TvShowsPage({ shows, loading, isSaved, toggleWatchlist }) {
-  if (loading) {
-    return <main><h2>Loading TV shows...</h2></main>
-  }
-
-  return (
-    <main>
-      <h1>TV Shows</h1>
-      <p>Total TV shows: {shows.length}</p>
-
-      <MediaGrid
-        items={shows}
-        emptyMessage="No TV shows found."
-        isSaved={isSaved}
-        onToggleWatchlist={toggleWatchlist}
-      />
     </main>
   )
 }
@@ -228,9 +190,15 @@ function App() {
         <Route
           path="/movies"
           element={
-            <MoviesPage
-              movies={movies}
-              loading={loading}
+            <BrowsePage
+              key="movies"
+              title="Movies"
+              subtitle="Search by title or browse what is trending."
+              placeholder="Search movies, e.g. Inception"
+              searchFn={searchMovies}
+              defaultItems={movies}
+              defaultLoading={loading}
+              defaultError={errors.find((e) => e.startsWith('Movies:'))}
               isSaved={isSaved}
               toggleWatchlist={toggleWatchlist}
             />
@@ -240,9 +208,15 @@ function App() {
         <Route
           path="/tv"
           element={
-            <TvShowsPage
-              shows={shows}
-              loading={loading}
+            <BrowsePage
+              key="tv"
+              title="TV Shows"
+              subtitle="Search by title or browse the top-rated shows."
+              placeholder="Search TV shows, e.g. Breaking Bad"
+              searchFn={searchTvShows}
+              defaultItems={shows}
+              defaultLoading={loading}
+              defaultError={errors.find((e) => e.startsWith('TV Shows:'))}
               isSaved={isSaved}
               toggleWatchlist={toggleWatchlist}
             />
