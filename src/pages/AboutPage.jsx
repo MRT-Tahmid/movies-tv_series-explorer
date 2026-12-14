@@ -74,7 +74,7 @@ function AboutPage() {
                   <div><dt>Department</dt><dd>Computer Science and Engineering</dd></div>
                   <div><dt>Course</dt><dd>CSE-2340 &mdash; Software Development I</dd></div>
                   <div><dt>Project Type</dt><dd>Individual Academic Mini Project</dd></div>
-                  <div><dt>Project</dt><dd>MP3&ndash;MP4</dd></div>
+                 <div><dt>Project</dt><dd>MP5&ndash;MP6</dd></div>
                 </dl>
 
                 <div className="dev-actions">
